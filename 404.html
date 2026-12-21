@@ -14,14 +14,5 @@
 
 <body>
   <div id="root"></div>
-  <!-- Dev redirect: if the URL contains the sub‑folder, go to root for Vite dev server -->
-  <script>
-    const devPrefix = '/bela-and-luna-petshop/';
-    if (location.pathname.startsWith(devPrefix)) {
-      // keep querystring & hash, but drop the subfolder
-      const newPath = '/' + location.search + location.hash;
-      location.replace(newPath);
-    }
-  </script>
 </body>
 </html>
