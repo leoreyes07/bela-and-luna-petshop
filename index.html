@@ -1,15 +1,27 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/bela-and-luna-petshop/favicon.png" />
-    <title>Bela & Luna Petshop</title>
-    <script type="module" crossorigin src="/bela-and-luna-petshop/assets/index-eJJ9AC6x.js"></script>
-    <link rel="stylesheet" crossorigin href="/bela-and-luna-petshop/assets/index-MEj1K3xq.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <link rel="icon" type="image/png" href="/bela-and-luna-petshop/favicon.png" />
+  <title>Bela &amp; Luna Petshop</title>
+  <script type="module" crossorigin src="/bela-and-luna-petshop/assets/index-DFo8ZBlu.js"></script>
+  <link rel="stylesheet" crossorigin href="/bela-and-luna-petshop/assets/index-ktwYZtNy.css">
+</head>
+
+<body>
+  <div id="root"></div>
+  <!-- Dev redirect: if the URL contains the sub‑folder, go to root for Vite dev server -->
+  <script>
+    const devPrefix = '/bela-and-luna-petshop/';
+    if (location.pathname.startsWith(devPrefix)) {
+      // keep querystring & hash, but drop the subfolder
+      const newPath = '/' + location.search + location.hash;
+      location.replace(newPath);
+    }
+  </script>
+</body>
+</html>
