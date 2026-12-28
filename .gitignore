@@ -16,6 +16,10 @@ dist
 # Editor files
 *.sublime*
 
+# Environment variables (secrets: never commit)
+.env*
+!.env.example
+
 # Local notes (not versioned)
 SECURITY_FIXES.md
 
