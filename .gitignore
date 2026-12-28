@@ -16,6 +16,9 @@ dist
 # Editor files
 *.sublime*
 
+# Local notes (not versioned)
+SECURITY_FIXES.md
+
 # Backups
 **/*.backup.*
 **/*.back.*
