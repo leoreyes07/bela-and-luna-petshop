@@ -1,6 +1,7 @@
 import { Truck, Wallet, Send, Lock, Gift, ShieldCheck, RotateCcw, Package } from 'lucide-react';
 import CartItem from '../components/CartItem';
 import { useState, ChangeEvent, FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
 import './Checkout.css';
 
@@ -67,7 +68,8 @@ function validateShippingField(name: keyof ShippingFormData, rawValue: string): 
 }
 
 export default function Checkout() {
-  const { cart, totalPrice, removeFromCart } = useCart();
+  const navigate = useNavigate();
+  const { cart, totalPrice, removeFromCart, clearCart } = useCart();
   const [isSuccess, setIsSuccess] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<'delivery' | 'transfer' | 'whatsapp'>('delivery');
   const [formData, setFormData] = useState<ShippingFormData>({
@@ -131,6 +133,7 @@ export default function Checkout() {
     };
 
     setSanitizedOrderData(sanitizedPayload);
+    clearCart();
     setIsSuccess(true);
   };
 
@@ -148,7 +151,7 @@ export default function Checkout() {
           </p>
           <div className="checkout-success__actions">
             <button 
-              onClick={() => window.location.reload()}
+              onClick={() => navigate('/')}
               className="button button--primary"
             >
               Seguir Comprando

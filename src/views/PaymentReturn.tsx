@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Clock, HelpCircle, Loader2, XCircle } from 'lucide-react';
+import { useCart } from '../contexts/CartContext';
 import { PaymentStatus, sanitizeOrderRef, usePaymentStatus } from '../payments/paymentStatus';
 import './PaymentReturn.css';
 
@@ -87,9 +89,16 @@ function StatusIcon({ status, timedOut }: { status: PaymentStatus; timedOut: boo
 
 export default function PaymentReturn() {
   const [searchParams] = useSearchParams();
+  const { clearCart } = useCart();
   const orderRef = sanitizeOrderRef(searchParams.get('orden'));
   const { status, timedOut } = usePaymentStatus(orderRef, searchParams.get('demo'));
   const content = getContent(status, timedOut);
+
+  useEffect(() => {
+    if (status === 'authorized') {
+      clearCart();
+    }
+  }, [status, clearCart]);
 
   return (
     <div className="payment-return">

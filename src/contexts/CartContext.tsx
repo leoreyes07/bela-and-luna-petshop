@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useMemo, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useMemo, useCallback, ReactNode } from 'react';
 import { Product, CartItemType } from '../constants';
 
 interface CartContextType {
@@ -7,6 +7,7 @@ interface CartContextType {
   totalPrice: number;
   addToCart: (product: Product, size?: string) => void;
   removeFromCart: (indexToRemove: number) => void;
+  clearCart: () => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -26,8 +27,12 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setCart((prev) => prev.filter((_, i) => i !== indexToRemove));
   };
 
+  const clearCart = useCallback(() => {
+    setCart([]);
+  }, []);
+
   return (
-    <CartContext.Provider value={{ cart, cartCount, totalPrice, addToCart, removeFromCart }}>
+    <CartContext.Provider value={{ cart, cartCount, totalPrice, addToCart, removeFromCart, clearCart }}>
       {children}
     </CartContext.Provider>
   );
