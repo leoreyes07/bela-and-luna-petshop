@@ -59,7 +59,7 @@ function validateShippingField(name: keyof ShippingFormData, rawValue: string): 
       if (!CITY_PATTERN.test(value)) return 'Ingresá un nombre de ciudad válido.';
       return '';
     case 'postalCode':
-      if (!value) return 'El código postal es obligatorio.';
+      if (!value) return '';
       if (!POSTAL_CODE_PATTERN.test(value)) return 'Ingresá un código postal válido (3 a 10 caracteres alfanuméricos).';
       return '';
     default:
@@ -281,14 +281,13 @@ export default function Checkout() {
                     )}
                   </div>
                   <div className="checkout-form__group">
-                    <label className="checkout-form__label" htmlFor="postalCode">Código Postal</label>
+                    <label className="checkout-form__label" htmlFor="postalCode">Código Postal (opcional)</label>
                     <input
                       id="postalCode"
                       name="postalCode"
                       className={`checkout-form__input ${errors.postalCode ? 'checkout-form__input--error' : ''}`}
-                      placeholder="90210"
+                      placeholder="Ej. 11001"
                       type="text"
-                      required
                       minLength={3}
                       maxLength={10}
                       pattern="^[A-Za-z0-9\s-]{3,10}$"
