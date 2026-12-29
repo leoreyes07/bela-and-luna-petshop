@@ -1,5 +1,12 @@
-import React, { createContext, useContext, useState, useMemo, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useMemo, useCallback, useEffect, ReactNode } from 'react';
+import { getUnitPrice } from '../../shared/pricing';
 import { Product, CartItemType } from '../constants';
+import {
+  CART_STORAGE_KEY,
+  deserializeCart,
+  loadCartFromStorage,
+  saveCartToStorage,
+} from './cartStorage';
 
 interface CartContextType {
   cart: CartItemType[];
@@ -13,13 +20,39 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [cart, setCart] = useState<CartItemType[]>([]);
+  const [cart, setCart] = useState<CartItemType[]>(() => loadCartFromStorage());
+
+  useEffect(() => {
+    saveCartToStorage(cart);
+  }, [cart]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === CART_STORAGE_KEY || event.key === null) {
+        setCart(deserializeCart(event.newValue));
+      }
+    };
+
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, []);
 
   const cartCount = cart.length;
   const totalPrice = useMemo(() => cart.reduce((sum, item) => sum + item.price, 0), [cart]);
 
   const addToCart = (product: Product, size: string = 'M') => {
-    const price = product.pricesBySize ? (product.pricesBySize[size] || product.price) : product.price;
+    let price = product.price;
+    try {
+      price = getUnitPrice(product.id, size);
+    } catch {
+      price = product.price;
+    }
     setCart((prev) => [...prev, { product, size, price }]);
   };
 
