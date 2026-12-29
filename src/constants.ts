@@ -28,6 +28,17 @@ const withPrices = (items: ProductBase[]): Product[] =>
     return { ...item, price: entry.price, pricesBySize: entry.pricesBySize };
   });
 
+export function getProductDisplayPrice(product: Product, selectedSize: string): string {
+  if (!product.pricesBySize) {
+    return `C$${product.price}`;
+  }
+  if (!selectedSize) {
+    return '';
+  }
+  const sizePrice = new Map(Object.entries(product.pricesBySize)).get(selectedSize);
+  return sizePrice !== undefined ? `C$${sizePrice}` : '';
+}
+
 export interface CartItemType {
   product: Product;
   size: string;

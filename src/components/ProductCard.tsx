@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ShoppingBag } from 'lucide-react';
-import { Product } from '../constants';
+import { Product, getProductDisplayPrice } from '../constants';
 import './ProductCard.css';
 
 interface ProductCardProps {
@@ -26,14 +26,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onImage
     }
   };
 
-  let displayPrice = `C$${product.price}`;
-  if (product.pricesBySize) {
-    if (selectedSize) {
-      displayPrice = `C$${product.pricesBySize[selectedSize]}`;
-    } else {
-      displayPrice = ''; // No mostrar nada hasta que elija talla
-    }
-  }
+  const displayPrice = getProductDisplayPrice(product, selectedSize);
 
   return (
     <div className="product-card">

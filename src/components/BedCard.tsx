@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ShoppingBag } from 'lucide-react';
-import { Product } from '../constants';
+import { Product, getProductDisplayPrice } from '../constants';
 import './ProductCard.css';
 import './BedCard.css';
 
@@ -24,14 +24,7 @@ const BedCard: React.FC<BedCardProps> = ({ product, onAddToCart }) => {
     }
   };
 
-  let displayPrice = `C$${product.price}`;
-  if (product.pricesBySize) {
-    if (selectedSize) {
-      displayPrice = `C$${product.pricesBySize[selectedSize]}`;
-    } else {
-      displayPrice = ''; // No mostrar nada hasta que elija talla
-    }
-  }
+  const displayPrice = getProductDisplayPrice(product, selectedSize);
 
   return (
     <div className="product-card bed-card">

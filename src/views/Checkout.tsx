@@ -67,6 +67,14 @@ function validateShippingField(name: keyof ShippingFormData, rawValue: string): 
   }
 }
 
+const SHIPPING_FIELDS: ReadonlyArray<keyof ShippingFormData> = [
+  'firstName',
+  'lastName',
+  'address',
+  'city',
+  'postalCode',
+];
+
 export default function Checkout() {
   const navigate = useNavigate();
   const { cart, totalPrice, removeFromCart, clearCart } = useCart();
@@ -80,7 +88,7 @@ export default function Checkout() {
     postalCode: '',
   });
   const [errors, setErrors] = useState<ShippingFormErrors>({});
-  const [touched, setTouched] = useState<Partial<Record<keyof ShippingFormData, boolean>>>({});
+  const [touched, setTouched] = useState<ReadonlySet<keyof ShippingFormData>>(() => new Set());
   const [sanitizedOrderData, setSanitizedOrderData] = useState<ShippingFormData | null>(null);
 
   const shipping = 0;
@@ -90,7 +98,7 @@ export default function Checkout() {
     const { name, value } = e.target as { name: keyof ShippingFormData; value: string };
     setFormData((prev) => ({ ...prev, [name]: value }));
 
-    if (touched[name]) {
+    if (touched.has(name)) {
       const fieldError = validateShippingField(name, value);
       setErrors((prev) => ({ ...prev, [name]: fieldError }));
     }
@@ -98,7 +106,7 @@ export default function Checkout() {
 
   const handleInputBlur = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target as { name: keyof ShippingFormData; value: string };
-    setTouched((prev) => ({ ...prev, [name]: true }));
+    setTouched((prev) => new Set(prev).add(name));
     const fieldError = validateShippingField(name, value);
     setErrors((prev) => ({ ...prev, [name]: fieldError }));
   };
@@ -107,17 +115,18 @@ export default function Checkout() {
     if (e) e.preventDefault();
 
     const newErrors: ShippingFormErrors = {};
-    const allTouched: Partial<Record<keyof ShippingFormData, boolean>> = {};
+    const firstNameError = validateShippingField('firstName', formData.firstName);
+    if (firstNameError) newErrors.firstName = firstNameError;
+    const lastNameError = validateShippingField('lastName', formData.lastName);
+    if (lastNameError) newErrors.lastName = lastNameError;
+    const addressError = validateShippingField('address', formData.address);
+    if (addressError) newErrors.address = addressError;
+    const cityError = validateShippingField('city', formData.city);
+    if (cityError) newErrors.city = cityError;
+    const postalCodeError = validateShippingField('postalCode', formData.postalCode);
+    if (postalCodeError) newErrors.postalCode = postalCodeError;
 
-    (Object.keys(formData) as Array<keyof ShippingFormData>).forEach((field) => {
-      allTouched[field] = true;
-      const errorMsg = validateShippingField(field, formData[field]);
-      if (errorMsg) {
-        newErrors[field] = errorMsg;
-      }
-    });
-
-    setTouched(allTouched);
+    setTouched(new Set(SHIPPING_FIELDS));
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length > 0) {

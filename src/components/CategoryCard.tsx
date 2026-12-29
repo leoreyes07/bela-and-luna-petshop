@@ -1,5 +1,5 @@
 import React from 'react';
-import * as Icons from 'lucide-react';
+import { Bed, HelpCircle, MoreHorizontal } from 'lucide-react';
 import TeddyBearIcon from './icons/TeddyBearIcon';
 import HarnessIcon from './icons/HarnessIcon';
 import CollarIcon from './icons/CollarIcon';
@@ -12,16 +12,21 @@ interface CategoryCardProps {
   onClick?: () => void;
 }
 
-const CUSTOM_ICONS: Record<string, React.FC<{ size?: number; color?: string }>> = {
-  TeddyBear: TeddyBearIcon,
-  HarnessIcon: HarnessIcon,
-  CollarIcon: CollarIcon,
-  BowlIcon: BowlIcon,
-};
+const CUSTOM_ICONS = new Map<string, React.FC<{ size?: number; color?: string }>>([
+  ['TeddyBear', TeddyBearIcon],
+  ['HarnessIcon', HarnessIcon],
+  ['CollarIcon', CollarIcon],
+  ['BowlIcon', BowlIcon],
+]);
+
+const LUCIDE_ICONS = new Map<string, React.ElementType>([
+  ['Bed', Bed],
+  ['MoreHorizontal', MoreHorizontal],
+]);
 
 const CategoryCard: React.FC<CategoryCardProps> = ({ name, iconName, onClick }) => {
-  const CustomIcon = CUSTOM_ICONS[iconName];
-  const LucideIcon = (Icons as unknown as Record<string, React.ElementType>)[iconName] || Icons.HelpCircle;
+  const CustomIcon = CUSTOM_ICONS.get(iconName);
+  const LucideIcon = LUCIDE_ICONS.get(iconName) ?? HelpCircle;
 
   const getColorData = () => {
     switch (name.toLowerCase()) {

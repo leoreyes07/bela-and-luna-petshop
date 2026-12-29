@@ -8,6 +8,7 @@ import {
   BEDS,
   BOWLS,
   OTHERS,
+  getProductDisplayPrice,
   type Product,
 } from '../src/constants';
 
@@ -95,5 +96,12 @@ describe('shared/catalog.json integrity', () => {
       expect(featured.price).toBe(match?.price);
       expect(featured.pricesBySize).toEqual(match?.pricesBySize);
     }
+  });
+
+  it('formats display prices safely with getProductDisplayPrice', () => {
+    expect(getProductDisplayPrice(TOYS[0], '')).toBe('C$700');
+    expect(getProductDisplayPrice(TACTICAL_HARNESSES[0], '')).toBe('');
+    expect(getProductDisplayPrice(TACTICAL_HARNESSES[0], 'L')).toBe('C$850');
+    expect(getProductDisplayPrice(TACTICAL_HARNESSES[0], '__proto__')).toBe('');
   });
 });
