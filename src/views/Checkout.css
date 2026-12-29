@@ -183,6 +183,26 @@
 }
 
 /* Payment Methods */
+.payment-methods__disclaimer {
+  background-color: rgba(var(--color-green-rgb), 0.12);
+  border-left: 4px solid var(--color-green);
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  color: #006644;
+  line-height: 1.5;
+}
+
+.payment-methods__info {
+  background-color: var(--color-white);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(var(--color-brown-rgb), 0.1);
+  font-size: 0.95rem;
+  color: rgba(var(--color-brown-rgb), 0.85);
+}
+
 .payment-methods__chips {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
@@ -302,6 +322,13 @@
   font-size: 30px;
   font-weight: 900;
   color: var(--color-green);
+}
+
+.summary-card__disclaimer {
+  font-size: 0.8rem;
+  color: #666666;
+  text-align: right;
+  margin-top: 8px;
 }
 
 /* Promo Box */

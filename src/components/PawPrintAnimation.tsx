@@ -42,7 +42,7 @@ const PawPrintAnimation: React.FC = () => {
   }, []);
 
   return (
-    <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 999 }}>
+    <div className="paw-print-layer">
       {paws.map(paw => (
         <div 
           key={paw.id}

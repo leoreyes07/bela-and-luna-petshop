@@ -326,16 +326,7 @@ export default function Checkout() {
               </div>
               
               <div className="payment-methods">
-                <div className="payment-methods__disclaimer" style={{ 
-                  backgroundColor: 'rgba(0, 204, 153, 0.12)', 
-                  borderLeft: '4px solid var(--color-green)',
-                  padding: '16px', 
-                  borderRadius: '16px', 
-                  marginBottom: '24px',
-                  fontSize: '0.9rem',
-                  color: '#006644',
-                  lineHeight: '1.5'
-                }}>
+                <div className="payment-methods__disclaimer">
                   <strong>🔒 Compra Segura sin Riesgos:</strong> Bela & Luna opera en modo simulación de frontend. Por tu seguridad, <strong>NUNCA</strong> solicitamos ni guardamos números de tarjetas de crédito o datos bancarios en esta plataforma.
                 </div>
 
@@ -363,14 +354,7 @@ export default function Checkout() {
                   </button>
                 </div>
 
-                <div className="payment-methods__info" style={{ 
-                  backgroundColor: '#ffffff', 
-                  padding: '20px', 
-                  borderRadius: '16px',
-                  border: '1px solid rgba(121, 4, 56, 0.1)',
-                  fontSize: '0.95rem',
-                  color: 'rgba(121, 4, 56, 0.85)'
-                }}>
+                <div className="payment-methods__info">
                   {paymentMethod === 'delivery' && (
                     <p>📦 <strong>Pago contra entrega:</strong> Abonás en efectivo o con tarjeta al recibir tus productos en la puerta de tu casa.</p>
                   )}
@@ -426,7 +410,7 @@ export default function Checkout() {
                   <span className="summary-card__total-label">Total</span>
                   <span className="summary-card__total-value">C${finalTotal.toFixed(2)}</span>
                 </div>
-                <div className="summary-card__disclaimer" style={{ fontSize: '0.8rem', color: '#666', textAlign: 'right', marginTop: '8px' }}>
+                <div className="summary-card__disclaimer">
                   * El precio no incluye el costo de envío.
                 </div>
               </div>

@@ -31,9 +31,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onImage
   return (
     <div className="product-card">
       <div 
-        className="product-card__image-container"
+        className={`product-card__image-container ${onImageClick ? 'product-card__image-container--clickable' : ''}`}
         onClick={() => onImageClick && onImageClick(product)}
-        style={{ cursor: onImageClick ? 'pointer' : 'default' }}
       >
         <img 
           src={product.image} 
